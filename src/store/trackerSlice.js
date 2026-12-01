@@ -1,30 +1,29 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
- const TRACKER_STATUSES = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected']
+const TRACKER_STATUSES = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected']
 
-const API_URL = 'http://localhost:3001/applications';
-
- const fetchApplications = createAsyncThunk('tracker/fetchApplications', async () => {
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/applications';
+const fetchApplications = createAsyncThunk('tracker/fetchApplications', async () => {
   const res = await axios.get(API_URL);
   return res.data
 })
 
- const addApplication = createAsyncThunk('tracker/addApplication', async (newApp) => {
+const addApplication = createAsyncThunk('tracker/addApplication', async (newApp) => {
   const res = await axios.post(API_URL, newApp)
   return res.data;
 })
 
- const updateApplication = createAsyncThunk('tracker/updateApplication', async ({ id, changes }) => {
+const updateApplication = createAsyncThunk('tracker/updateApplication', async ({ id, changes }) => {
   const res = await axios.patch(`${API_URL}/${id}`, changes);
   return res.data;
 });
- const updateStatus = createAsyncThunk('tracker/updateStatus', async ({ id, status }) => {
+const updateStatus = createAsyncThunk('tracker/updateStatus', async ({ id, status }) => {
   const res = await axios.patch(`${API_URL}/${id}`, { status })
   return res.data
 })
 
- const removeApplication = createAsyncThunk('tracker/removeApplication', async (id) => {
+const removeApplication = createAsyncThunk('tracker/removeApplication', async (id) => {
   await axios.delete(`${API_URL}/${id}`)
   return id
 })
@@ -57,5 +56,5 @@ const trackerSlice = createSlice({
   }
 })
 
-export {TRACKER_STATUSES,fetchApplications,addApplication,updateApplication,updateStatus,removeApplication}
+export { TRACKER_STATUSES, fetchApplications, addApplication, updateApplication, updateStatus, removeApplication }
 export default trackerSlice.reducer;
